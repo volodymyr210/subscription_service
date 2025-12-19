@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Subscription Service</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Subscription Service</h1>
+        <p class="muted">Plans • Trial • Webhooks (Stripe-like) • Events • Cron • SQLite + TypeORM</p>
+      </div>
+      <div class="pill">NestJS</div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Створити план</h2>
+        <form id="planForm" class="form">
+          <label>Назва
+            <input name="name" placeholder="Pro" required />
+          </label>
+          <div class="row">
+            <label>Ціна (cents)
+              <input name="priceCents" type="number" min="0" value="999" required />
+            </label>
+            <label>Валюта
+              <input name="currency" value="USD" required />
+            </label>
+          </div>
+          <div class="row">
+            <label>Період
+              <select name="period">
+                <option value="month" selected>month</option>
+                <option value="day">day</option>
+                <option value="year">year</option>
+              </select>
+            </label>
+            <label>Trial (days)
+              <input name="trialDays" type="number" min="0" value="7" />
+            </label>
+          </div>
+          <button class="btn" type="submit">Створити</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Створити підписку</h2>
+        <form id="subForm" class="form">
+          <label>User ID
+            <input name="userId" placeholder="user_123" required />
+          </label>
+          <label>Plan
+            <select name="planId" id="planSelect"></select>
+          </label>
+          <button class="btn" type="submit">Підписати</button>
+        </form>
+
+        <hr />
+
+        <h3>Webhook симулятор (Stripe-like)</h3>
+        <form id="webhookForm" class="form">
+          <label>Тип
+            <select name="type">
+              <option value="invoice.paid">invoice.paid</option>
+              <option value="customer.subscription.deleted">customer.subscription.deleted</option>
+            </select>
+          </label>
+          <label>Subscription ID
+            <input name="subscriptionId" placeholder="встав ID знизу зі списку" required />
+          </label>
+          <button class="btn secondary" type="submit">Відправити webhook</button>
+        </form>
+      </section>
+
+      <section class="card span2">
+        <div class="row space">
+          <h2>Плани</h2>
+          <button class="btn ghost" id="refreshPlans">Оновити</button>
+        </div>
+        <div id="plansList" class="list"></div>
+      </section>
+
+      <section class="card span2">
+        <div class="row space">
+          <h2>Підписки</h2>
+          <button class="btn ghost" id="refreshSubs">Оновити</button>
+        </div>
+        <div class="hint muted">Cron перевіряє прострочення кожну хвилину. Якщо currentPeriodEndsAt &lt;= now — статус стане <b>expired</b>.</div>
+        <div id="subsList" class="list"></div>
+      </section>
+
+      <section class="card span2">
+        <h2>Відповідь сервера</h2>
+        <pre id="output" class="pre"></pre>
+      </section>
+    </div>
+
+    <footer class="footer muted">
+      <span>API: <code>/api/plans</code>, <code>/api/subscriptions</code>, <code>/api/webhooks/stripe</code></span>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
